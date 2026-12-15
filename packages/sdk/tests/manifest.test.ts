@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest';
+import { validatePluginManifest } from '../src/index.js';
+const valid = {
+  manifestVersion: 1,
+  id: 'com.example.hello',
+  name: 'Hello',
+  version: '1.0.0',
+  description: 'Example plugin',
+  publisher: { name: 'Example' },
+  runtime: { type: 'node', entry: 'dist/index.js', protocol: 'imrabo-plugin-v1' },
+  permissions: [],
+  compatibility: { imrabo: '>=0.1.0', platforms: ['linux'] },
+};
+describe('validatePluginManifest', () => {
+  it('accepts a valid manifest', () => expect(validatePluginManifest(valid).valid).toBe(true));
+  it('rejects a missing identity', () =>
+    expect(validatePluginManifest({ ...valid, id: undefined }).valid).toBe(false));
+  it('rejects path traversal entry points', () =>
+    expect(
+      validatePluginManifest({ ...valid, runtime: { ...valid.runtime, entry: '../outside.js' } })
+        .valid,
+    ).toBe(false));
+  it('rejects unknown fields', () =>
+    expect(validatePluginManifest({ ...valid, unsafe: true }).valid).toBe(false));
+});
