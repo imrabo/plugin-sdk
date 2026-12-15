@@ -4,12 +4,21 @@ Public TypeScript SDK for developing ImRabo desktop extensions.
 
 ## Package
 
-- npm: `@imrabo/plugin-sdk`
+- npm: [`@imrabo/plugin-sdk`](https://www.npmjs.com/package/@imrabo/plugin-sdk)
+- Current release: `0.0.2`
 - License: MIT
-- Runtime contract: Node.js companion process, JSON-serializable host messages
-- Manifest schema: `packages/sdk/schemas/plugin.schema.json`
+- Runtime contract: Node.js companion process with JSON-serializable host messages
+- Manifest schema: [`packages/sdk/schemas/plugin.schema.json`](packages/sdk/schemas/plugin.schema.json)
 
-## Quick start
+## Install
+
+```bash
+npm install @imrabo/plugin-sdk
+# or
+pnpm add @imrabo/plugin-sdk
+```
+
+## Development
 
 ```bash
 corepack enable
@@ -29,6 +38,14 @@ pnpm check
 
 ## Architecture boundary
 
-The SDK defines types, manifests, validation and developer-facing contracts. It does not grant OS access, store secrets, enforce permissions, install extensions or sandbox code. Those responsibilities remain in the private ImRabo desktop host.
+The SDK provides types, manifests, validation and developer-facing contracts. It does not execute plugins, grant OS access, store secrets, enforce permissions, install extensions or sandbox code. Those responsibilities remain in the private ImRabo desktop host.
 
-See [documentation](docs/README.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md) and [publishing](docs/publishing.md).
+## Documentation
+
+See [documentation](docs/README.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md) and [npm publishing](docs/publishing.md).
+
+## Releases
+
+Releases are published to npm through GitHub Actions Trusted Publishing. See [the release procedure](docs/publishing.md).
+
+[View on npm](https://www.npmjs.com/package/@imrabo/plugin-sdk) · [GitHub repository](https://github.com/imrabo/plugin-sdk)
