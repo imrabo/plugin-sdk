@@ -13,6 +13,25 @@ const valid = {
 };
 describe('validatePluginManifest', () => {
   it('accepts a valid manifest', () => expect(validatePluginManifest(valid).valid).toBe(true));
+  it('accepts Git source and publication settings', () =>
+    expect(
+      validatePluginManifest({
+        ...valid,
+        repository: { type: 'git', url: 'https://github.com/example/plugin', defaultRef: 'v1.0.0' },
+        publishing: { visibility: 'public', showPublisher: false },
+      }).valid,
+    ).toBe(true));
+  it('rejects unsupported publication visibility', () =>
+    expect(validatePluginManifest({ ...valid, publishing: { visibility: 'unlisted' } }).valid).toBe(
+      false,
+    ));
+  it('rejects non-HTTPS repository URLs', () =>
+    expect(
+      validatePluginManifest({
+        ...valid,
+        repository: { type: 'git', url: 'http://github.com/example/plugin' },
+      }).valid,
+    ).toBe(false));
   it('rejects a missing identity', () =>
     expect(validatePluginManifest({ ...valid, id: undefined }).valid).toBe(false));
   it('rejects path traversal entry points', () =>

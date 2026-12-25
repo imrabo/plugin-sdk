@@ -25,6 +25,16 @@ export interface PluginCompatibility {
   imrabo: string;
   platforms?: PluginPlatform[];
 }
+export interface PluginRepository {
+  type: 'git';
+  url: string;
+  defaultRef?: string;
+}
+export interface IntegrationPublishing {
+  /** ImRabo listing visibility; this does not change Git repository access. */
+  visibility?: 'public' | 'private';
+  showPublisher?: boolean;
+}
 export interface PluginManifest {
   manifestVersion: 1;
   id: string;
@@ -32,6 +42,8 @@ export interface PluginManifest {
   version: string;
   description: string;
   publisher: PluginPublisher;
+  repository?: PluginRepository;
+  publishing?: IntegrationPublishing;
   runtime: PluginRuntime;
   permissions: PluginPermission[];
   compatibility: PluginCompatibility;
