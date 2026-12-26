@@ -46,7 +46,6 @@ The current desktop host supports plugin storage/settings and command registrati
 
 The desktop currently imports a built, self-contained JavaScript package directory. Direct GitHub URL installation and an isolated source-build pipeline are not available yet. Node's permission model is defense in depth and must not be described as a complete sandbox.
 
-
 ## Documentation
 
 See [documentation](docs/README.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md) and [npm publishing](docs/publishing.md).
