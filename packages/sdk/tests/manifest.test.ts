@@ -41,4 +41,15 @@ describe('validatePluginManifest', () => {
     ).toBe(false));
   it('rejects unknown fields', () =>
     expect(validatePluginManifest({ ...valid, unsafe: true }).valid).toBe(false));
+  it('accepts valid prerelease and build metadata', () =>
+    expect(validatePluginManifest({ ...valid, version: '1.0.0-alpha.1+build.5' }).valid).toBe(
+      true,
+    ));
+  it.each(['1.0.0garbage', '1.0.0.1', '01.0.0', '1.0', '1.0.0-01'])(
+    'rejects malformed plugin semantic version %s',
+    (version) => {
+      const result = validatePluginManifest({ ...valid, version });
+      expect(result.valid).toBe(false);
+    },
+  );
 });
